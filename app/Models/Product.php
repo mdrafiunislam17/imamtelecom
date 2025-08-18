@@ -26,6 +26,10 @@ class Product extends Model
         'is_featured',
         'condition',
         'warranty',
+           'qr_code',
+        'warranty_type',
+        'warranty_period',
+        'serial_number'
     ];
 
     public function cat_info(){
@@ -65,6 +69,68 @@ class Product extends Model
 public function brand(){
     return $this->belongsTo(Brand::class, 'brand_id');
 }
+
+
+public function generateQrCode()
+    {
+        // Create directory if it doesn't exist
+        if (!File::exists(public_path('uploads/qrcodes'))) {
+            File::makeDirectory(public_path('uploads/qrcodes'), 0755, true);
+        }
+
+        $qrData = [
+            'product_id' => $this->id,
+            'name' => $this->title,
+            'price' => $this->price,
+            'warranty' => $this->warranty_details,
+            'date' => now()->format('Y-m-d')
+        ];
+
+        $qrCode = QrCode::format('png')
+            ->size(300)
+            ->generate(json_encode($qrData));
+
+        $fileName = 'product_'.$this->id.'_'.time().'.png';
+        $path = public_path('uploads/qrcodes/'.$fileName);
+
+        // Delete old QR code if exists
+        if ($this->qr_code && File::exists(public_path('uploads/qrcodes/'.$this->qr_code))) {
+            File::delete(public_path('uploads/qrcodes/'.$this->qr_code));
+        }
+
+        file_put_contents($path, $qrCode);
+
+        $this->qr_code = $fileName;
+        $this->save();
+
+        return $fileName;
+    }
+
+    /**
+     * Get QR code URL
+     */
+    public function getQrCodeUrlAttribute()
+    {
+        if ($this->qr_code) {
+            return asset('uploads/qrcodes/'.$this->qr_code);
+        }
+        return null;
+    }
+
+    /**
+     * Warranty details
+     */
+    public function getWarrantyDetailsAttribute()
+    {
+        if ($this->warranty) {
+            return [
+                'type' => $this->warranty_type,
+                'period' => $this->warranty_period,
+                'terms' => $this->warranty
+            ];
+        }
+        return null;
+    }
 
 
 }

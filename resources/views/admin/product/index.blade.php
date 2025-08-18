@@ -37,7 +37,7 @@
               <th>S.N.</th>
               <th>Title</th>
               <th>Category</th>
-              <th>Is Featured</th>
+              {{-- <th>Is Featured</th> --}}
               <th>Price</th>
               <th>Discount</th>
               <th>Size</th>
@@ -46,6 +46,7 @@
               <th>Stock</th>
               <th>Photo</th>
               <th>Status</th>
+               <th>QR Code</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -54,7 +55,7 @@
               <th>S.N.</th>
               <th>Title</th>
               <th>Category</th>
-              <th>Is Featured</th>
+              {{-- <th>Is Featured</th> --}}
               <th>Price</th>
               <th>Discount</th>
               <th>Size</th>
@@ -63,6 +64,7 @@
               <th>Stock</th>
               <th>Photo</th>
               <th>Status</th>
+               <th>QR Code</th>
               <th>Action</th>
             </tr>
           </tfoot>
@@ -82,7 +84,7 @@
                           {{$product->sub_cat_info->title ?? ''}}
                       </sub>
                     </td>
-                    <td>{{(($product->is_featured==1)? 'Yes': 'No')}}</td>
+                    {{-- <td>{{(($product->is_featured==1)? 'Yes': 'No')}}</td> --}}
                     <td>Rs. {{$product->price}} /-</td>
                     <td>  {{$product->discount}}% OFF</td>
                     <td>{{$product->size}}</td>
@@ -113,6 +115,15 @@
                             <span class="badge badge-warning">{{$product->status}}</span>
                         @endif
                     </td>
+                    <td>
+                        @if($product->qr_code)
+                            <a href="{{ asset('uploads/qrcodes/' . $product->qr_code) }}" download="product_{{ $product->id }}_qr.png" class="btn btn-sm btn-info">
+                            <i class="fas fa-download"></i> Download QR
+                            </a>
+                        @else
+                            <span class="badge badge-secondary">No QR</span>
+                        @endif
+                        </td>
                     <td>
                         <a href="{{route('product.edit',$product->id)}}" class="btn btn-primary btn-sm float-left mr-1" style="height:30px; width:30px;border-radius:50%" data-toggle="tooltip" title="edit" data-placement="bottom"><i class="fas fa-edit"></i></a>
                     <form method="POST" action="{{route('product.destroy',[$product->id])}}">

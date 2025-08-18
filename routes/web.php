@@ -43,6 +43,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ShippingController;
+use App\Http\Controllers\WarrantyRegistrationController;
 use App\Models\Booking;
 use App\Models\Tours;
 use Illuminate\Support\Facades\Auth;
@@ -97,7 +98,8 @@ Route::post('contacts', [FrontendController::class, 'store'])->name('frontend.co
 
 Route::get('/search/{name}', [FrontendController::class, 'search'])->name('tour.search');
 
-
+Route::get('/warranty/register', [WarrantyRegistrationController::class, 'create'])->name('warranty.register');
+Route::post('/warranty/register', [WarrantyRegistrationController::class, 'store'])->name('warranty.store');
 
 Auth::routes();
 
@@ -121,6 +123,14 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('category',CategoryController::class);
     Route::resource('product',ProductController::class);
+    Route::post('/product/{product}/regenerate-qr', [ProductController::class, 'regenerateQr'])->name('product.regenerate.qr');
+
+    Route::get('/warranties', [WarrantyRegistrationController::class, 'index'])
+    ->name('warranty.index');
+
+// Show a single warranty registration
+Route::get('/warranties/{id}', [WarrantyRegistrationController::class, 'show'])
+    ->name('warranty.show');
 
     Route::resource('shipping',ShippingController::class);
     Route::resource('order',OrderController::class);

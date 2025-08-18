@@ -134,6 +134,18 @@
     </li>
 
 
+    <li class="nav-item {{ request()->routeIs('warranty.index') ? 'active' : '' }}">
+    <a class="nav-link" href="{{ route('warranty.index') }}">
+        <i class="fas fa-hammer"></i> {{-- Correct Font Awesome icon --}}
+        <span>Warranty Registrations</span>
+    </a>
+</li>
+
+
+
+
+
+
 {{--
 @canany(['tour-categorics-list', 'tour-categorics-create', 'tour-categorics-edit', 'tour-categorics-delete'])
 

@@ -14,6 +14,10 @@ return new class extends Migration
         Schema::table('products', function (Blueprint $table) {
             //
             $table->string('warranty')->nullable()->after('discount');
+            $table->string('qr_code')->nullable()->after('warranty');
+            $table->string('warranty_type')->nullable()->after('qr_code');
+            $table->string('warranty_period')->nullable()->after('warranty_type');
+
         });
     }
 
@@ -24,7 +28,7 @@ return new class extends Migration
     {
         Schema::table('products', function (Blueprint $table) {
             //
-              $table->dropColumn('warranty');
+            $table->dropColumn(['warranty', 'qr_code', 'warranty_type', 'warranty_period']);;
         });
     }
 };
